@@ -38,7 +38,7 @@ button:hover{background:#0a4742}
     <div class="control">
       <label for="poly">Polynôme irréductible P(X)</label>
       <select id="poly">
-        <option value="1,0,1|X^2 + 1|le corps des nombres complexes &#8450;">X² + 1</option>
+        <option value="1,0,1|X^2 + 1|le corps &#8474;(i) des rationnels de Gauss (c'est &#8477;[X]/(X^2+1) qui est isomorphe à &#8450;)">X² + 1</option>
         <option value="-2,0,1|X^2 - 2|le corps &#8474;(&#8730;2)">X² − 2</option>
         <option value="1,1,1|X^2 + X + 1|le corps &#8474;(j) où j = e^(2i&#960;/3)">X² + X + 1</option>
         <option value="-2,0,0,1|X^3 - 2|le corps de rupture de X^3-2, isomorphe à &#8474;(&#8731;2)">X³ − 2</option>
@@ -105,7 +105,7 @@ const $=id=>document.getElementById(id);
 function fmtCoef(c, isFirst){
   if(c===0) return '';
   const ac=Math.abs(c);
-  let sign='';
+  let sign;
   if(isFirst) sign = c<0 ? '−' : '';
   else        sign = c<0 ? ' − ' : ' + ';
   return sign + (ac===1 ? '' : (Number.isInteger(ac) ? ac : ac.toString()));
@@ -193,7 +193,7 @@ function getCurrentP(){
   return coefStr.split(',').map(Number);
 }
 function refreshTop(){
-  const [coefStr, pname, desc] = polySel.value.split('|');
+  const [coefStr, , desc] = polySel.value.split('|');
   const P = coefStr.split(',').map(Number);
   $('quotientName').innerHTML = '&#8474;[X] / ('+fmtPolyX(P)+')';
   $('palpha').innerHTML = 'P(&#945;) = '+fmtPoly(P)+' = 0';
